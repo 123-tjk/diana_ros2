@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="dexman">
+    <!-- Share the real hardware description and installation calibration. -->
+    <xacro:include filename="$(find dexman_bringup)/urdf/dexman.urdf.xacro"/>
+
+</robot>

@@ -1,0 +1,10 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: dexman_bringup
+    relative_path: urdf/dexman.urdf.xacro
+  srdf:
+    relative_path: config/dexman.srdf
+  package_settings:
+    author_name: a
+    author_email: bb@aa.com
+    generated_timestamp: 1795944877

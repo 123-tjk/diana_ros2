@@ -1,0 +1,17 @@
+# Default initial positions for dexman's ros2_control fake system
+
+initial_positions:
+  left_diana7_joint1: 0
+  left_diana7_joint2: 0
+  left_diana7_joint3: 0
+  left_diana7_joint4: 0
+  left_diana7_joint5: 0
+  left_diana7_joint6: 0
+  left_diana7_joint7: 0
+  right_diana7_joint1: 0
+  right_diana7_joint2: 0
+  right_diana7_joint3: 0
+  right_diana7_joint4: 0
+  right_diana7_joint5: 0
+  right_diana7_joint6: 0
+  right_diana7_joint7: 0
