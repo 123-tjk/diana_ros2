@@ -69,6 +69,15 @@ def generate_robot_nodes(context):
     )
     left_prefix = str(config['left']['arm_prefix'])
     right_prefix = str(config['right']['arm_prefix'])
+    load_trajectory_controllers = LaunchConfiguration(
+        'load_trajectory_controllers'
+    ).perform(context).lower() == 'true'
+    if load_trajectory_controllers and (
+        robot_type != 'diana7' or use_fake_hardware == 'true'
+    ):
+        raise RuntimeError(
+            'Trajectory controllers are configured for real Diana7 arms only.'
+        )
     if left_prefix == right_prefix:
         raise RuntimeError(
             f'left and right arm_prefix must differ, both are "{left_prefix}"'
@@ -95,6 +104,9 @@ def generate_robot_nodes(context):
 
     controllers_yaml = PathJoinSubstitution(
         [FindPackageShare('dexman_bringup'), 'config', 'controllers.yaml']
+    ).perform(context)
+    trajectory_controllers_yaml = PathJoinSubstitution(
+        [FindPackageShare('dexman_bringup'), 'config', 'trajectory_controllers.yaml']
     ).perform(context)
     # arm_prefix and robot_type come from the bringup config, so a config edit
     # stays aligned with the URDF without editing controllers.yaml.
@@ -134,7 +146,7 @@ def generate_robot_nodes(context):
             parameters=[
                 {'robot_description': robot_description},
                 controllers_yaml,
-            ],
+            ] + ([trajectory_controllers_yaml] if load_trajectory_controllers else []),
             on_exit=Shutdown(),
         ),
         Node(
@@ -183,6 +195,24 @@ def generate_robot_nodes(context):
             condition=IfCondition(use_rviz),
         ),
     ]
+    if load_trajectory_controllers:
+        nodes.append(
+            Node(
+                package='controller_manager',
+                executable='spawner',
+                output='screen',
+                arguments=[
+                    'left_arm_controller',
+                    'right_arm_controller',
+                    '--controller-manager',
+                    '/controller_manager',
+                    '--controller-manager-timeout',
+                    '60',
+                    '--param-file',
+                    trajectory_controllers_yaml,
+                ],
+            )
+        )
     return nodes
 
 
@@ -226,6 +256,11 @@ def generate_launch_description():
                 'use_hands',
                 default_value='',
                 description='Override use_hands from the config file.',
+            ),
+            DeclareLaunchArgument(
+                'load_trajectory_controllers',
+                default_value='false',
+                description='Activate the two real Diana7 trajectory controllers.',
             ),
             OpaqueFunction(function=generate_robot_nodes),
         ]

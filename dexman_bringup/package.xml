@@ -15,6 +15,7 @@
   <exec_depend>diana_hardware</exec_depend>
   <exec_depend>diana_robot_state_broadcaster</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>robot_state_publisher</exec_depend>
