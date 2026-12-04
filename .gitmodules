@@ -1,3 +1,6 @@
 [submodule "diana_description"]
 	path = diana_description
 	url = https://github.com/AgileRobots-APAC/diana_description
+[submodule "third_party/realsense-ros"]
+	path = third_party/realsense-ros
+	url = https://github.com/realsenseai/realsense-ros.git
